@@ -1,6 +1,5 @@
 package org.example;
 //Patrick Rofail 2676129
-
 import lombok.*;
 
 @Getter

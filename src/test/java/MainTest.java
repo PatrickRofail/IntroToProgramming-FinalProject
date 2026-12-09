@@ -8,7 +8,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class MainTest {
 
-    // Util Tests
     @Test
     @DisplayName("Util.toTitleCase formats multi-word strings properly")
     void testToTitleCase() {
@@ -18,7 +17,6 @@ public class MainTest {
         assertNull(Util.toTitleCase(null));
     }
 
-    // Address Tests
     @Test
     @DisplayName("Address validates CDCDCD postal codes and resets invalid ones to null")
     void testAddressValidation() {
@@ -37,7 +35,6 @@ public class MainTest {
         assertEquals(0, invalid.getStreetNo());
     }
 
-    // Department Tests
     @Test
     @DisplayName("Department validates names and formats to Title Case")
     void testDepartmentValidation() {
@@ -54,7 +51,6 @@ public class MainTest {
         assertNull(invalidDept.getDepartmentName());
     }
 
-    // Assignment Tests
     @Test
     @DisplayName("Assignment calculates averages and generates scores in [0, 100]")
     void testAssignmentScoresAndAvg() {
@@ -73,7 +69,6 @@ public class MainTest {
         }
     }
 
-    // Student & Course Tests
     @Test
     @DisplayName("Student registration, duplicate prevention, dropCourse, and weighted averages")
     void testStudentAndCourseFlow() {
@@ -87,13 +82,13 @@ public class MainTest {
         course.addAssignment("Final", 60.0);
         assertTrue(course.isAssignmentWeightValid());
 
-        // Registration & duplicate check
+        // registration & duplicate check
         assertTrue(s1.registerCourse(course));
         assertFalse(s1.registerCourse(course)); // already registered
         assertTrue(course.registerStudent(s2));
         assertEquals(2, course.getRegisteredStudents().size());
 
-        // Set known scores to verify weighted average calculation
+        // set known scores to verify weighted average calculation
         course.getAssignments().get(0).getScores().set(0, 80); // 80 * 0.4 = 32
         course.getAssignments().get(1).getScores().set(0, 90); // 90 * 0.6 = 54 -> 86
         course.getAssignments().get(0).getScores().set(1, 70); // 70 * 0.4 = 28
@@ -102,7 +97,7 @@ public class MainTest {
         int[] averages = course.calcStudentsAverage();
         assertArrayEquals(new int[]{86, 76}, averages);
 
-        // Drop course check
+        // drop course check
         assertTrue(s1.dropCourse(course));
         assertFalse(s1.dropCourse(course)); // already dropped
         assertEquals(1, course.getRegisteredStudents().size());

@@ -1,10 +1,9 @@
 package org.example.util;
-
 //Patrick Rofail 2676129
 
 public class Util {
     /**
-     * Converts each space-separated word in a string to Title Case
+     * Converts each space separated word in a string to Title Case
      *
      * @param str The original string
      * @return To Title Case string
